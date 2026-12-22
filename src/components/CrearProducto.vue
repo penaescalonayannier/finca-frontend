@@ -92,7 +92,7 @@
 
       <div class="form-row form-row-precios">
         <div class="form-group form-group-third">
-          <label for="price">Precio (Otros) *</label>
+          <label for="price">Precio de venta (Otros) *</label>
           <input
             id="price"
             v-model.number="form.price"
@@ -127,6 +127,20 @@
             step="0.01"
             min="0.01"
             placeholder="0.01"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group form-group-third">
+          <label for="precioCosto">Precio de costo</label>
+          <input
+            id="precioCosto"
+            v-model.number="form.precioCosto"
+            type="number"
+            step="0.01"
+            min="0"
+            placeholder="Opcional"
           />
         </div>
       </div>
@@ -173,6 +187,7 @@ const form = ref<ProductoRequest>({
   price: 0.01,
   priceTrabajador: 0.01,
   priceComedor: 0.01,
+  precioCosto: null,
   unidadMedida: 'UND' as UnidadMedida,
   stock: 0,
   active: true,
@@ -188,6 +203,7 @@ const cargarDatos = () => {
       price: props.producto.price || 0.01,
       priceTrabajador: props.producto.priceTrabajador || 0.01,
       priceComedor: props.producto.priceComedor || 0.01,
+      precioCosto: props.producto.precioCosto ?? null,
       unidadMedida: props.producto.unidadMedida || 'UND' as UnidadMedida,
       stock: props.producto.stock || 0,
       active: props.producto.active !== undefined ? props.producto.active : true,
@@ -195,6 +211,9 @@ const cargarDatos = () => {
     }
   }
 }
+
+const normalizarPrecioCosto = (value: unknown): number | null =>
+  typeof value === 'number' && Number.isFinite(value) ? value : null
 
 // Patrón para validar código alfanumérico (solo letras y números)
 const CODE_PATTERN = /^[a-zA-Z0-9]+$/
@@ -224,7 +243,7 @@ const guardar = async () => {
 
   // RN-01: Precios > 0
   if (form.value.price <= 0) {
-    alert('El precio (Otros) debe ser mayor a 0')
+    alert('El precio de venta (Otros) debe ser mayor a 0')
     return
   }
   if (form.value.priceTrabajador <= 0) {
@@ -242,13 +261,16 @@ const guardar = async () => {
     return
   }
 
+  // The cost price is optional: an empty input is sent as null.
+  const payload: ProductoRequest = { ...form.value, precioCosto: normalizarPrecioCosto(form.value.precioCosto) }
+
   isGuardando.value = true
   try {
     if (isEditing.value && props.producto?.id) {
-      await ProductoService.actualizarProducto(props.producto.id, form.value)
+      await ProductoService.actualizarProducto(props.producto.id, payload)
       emit('updated')
     } else {
-      await ProductoService.crearProducto(form.value)
+      await ProductoService.crearProducto(payload)
       emit('created')
     }
   } catch (error: any) {

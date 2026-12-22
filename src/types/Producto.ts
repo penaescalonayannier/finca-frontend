@@ -43,6 +43,8 @@ export interface Producto {
   price: number
   priceTrabajador: number
   priceComedor: number
+  /** Optional unit cost price; null/undefined when not defined. */
+  precioCosto?: number | null
   unidadMedida: UnidadMedida
   stock: number
   active: boolean
@@ -56,6 +58,8 @@ export interface ProductoRequest {
   price: number
   priceTrabajador: number
   priceComedor: number
+  /** Optional unit cost price; null/undefined when not defined. */
+  precioCosto?: number | null
   unidadMedida: UnidadMedida
   stock: number
   active?: boolean
@@ -70,6 +74,8 @@ export interface ProductoResponse {
   price: number
   priceTrabajador: number
   priceComedor: number
+  /** Optional unit cost price; null/undefined when not defined. */
+  precioCosto?: number | null
   unidadMedida: UnidadMedida
   stock: number
   active: boolean

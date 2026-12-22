@@ -43,9 +43,10 @@
           <th>Código</th>
           <th>Nombre</th>
           <th>Tipo</th>
-          <th>Precio</th>
+          <th>Precio Venta</th>
           <th>Precio Trabajador</th>
           <th>Precio Comedor</th>
+          <th>Precio Costo</th>
           <th>Stock</th>
           <th>Estado</th>
           <th>Acciones</th>
@@ -53,7 +54,7 @@
       </thead>
       <tbody>
         <tr v-if="productos.length === 0">
-          <td colspan="10" class="no-data">No se encontraron productos</td>
+          <td colspan="11" class="no-data">No se encontraron productos</td>
         </tr>
         <tr v-for="producto in productos" :key="producto.id">
           <td class="checkbox-col">
@@ -74,6 +75,7 @@
           <td class="price-cell">${{ producto.price?.toFixed(2) || '0.00' }}</td>
           <td class="price-cell price-trabajador">${{ producto.priceTrabajador?.toFixed(2) || '0.00' }}</td>
           <td class="price-cell price-comedor">${{ producto.priceComedor?.toFixed(2) || '0.00' }}</td>
+          <td class="price-cell">{{ producto.precioCosto != null ? '$' + producto.precioCosto.toFixed(2) : '—' }}</td>
           <td>
             <span :class="['stock-badge', getStockClass(producto.stock)]">
               {{ producto.stock }}
@@ -770,10 +772,11 @@ h2 {
 .producto-table td:nth-child(4) { max-width: 70px; } /* Tipo */
 .producto-table td:nth-child(5),
 .producto-table td:nth-child(6),
-.producto-table td:nth-child(7) { max-width: 80px; text-align: right; } /* Precios */
-.producto-table td:nth-child(8) { max-width: 60px; text-align: center; } /* Stock */
-.producto-table td:nth-child(9) { max-width: 70px; text-align: center; } /* Estado */
-.producto-table td:nth-child(10) { max-width: none; white-space: nowrap; } /* Acciones */
+.producto-table td:nth-child(7),
+.producto-table td:nth-child(8) { max-width: 80px; text-align: right; } /* Precios */
+.producto-table td:nth-child(9) { max-width: 60px; text-align: center; } /* Stock */
+.producto-table td:nth-child(10) { max-width: 70px; text-align: center; } /* Estado */
+.producto-table td:nth-child(11) { max-width: none; white-space: nowrap; } /* Acciones */
 
 .producto-table tr:nth-child(even) { background-color: #fafafa; }
 .producto-table tr:hover { background-color: #f0f7ff; }
