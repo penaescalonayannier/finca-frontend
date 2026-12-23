@@ -8,6 +8,7 @@ export type UnidadMedida =
   | 'G'     // Gramo - Peso
   | 'LB'    // Libra - Peso
   | 'QQ'    // Quintal - Peso
+  | 'T'     // Tonelada - Peso
   | 'L'     // Litro - Volumen
   | 'ML'    // Mililitro - Volumen
   | 'GAL'   // Galón - Volumen
@@ -24,6 +25,7 @@ export const UNIDADES_MEDIDA: { value: UnidadMedida; label: string; categoria: s
   { value: 'G', label: 'Gramo', categoria: 'Peso' },
   { value: 'LB', label: 'Libra', categoria: 'Peso' },
   { value: 'QQ', label: 'Quintal', categoria: 'Peso' },
+  { value: 'T', label: 'Tonelada', categoria: 'Peso' },
   { value: 'L', label: 'Litro', categoria: 'Volumen' },
   { value: 'ML', label: 'Mililitro', categoria: 'Volumen' },
   { value: 'GAL', label: 'Galón', categoria: 'Volumen' },

@@ -47,6 +47,7 @@
               <option value="G">Gramo (G)</option>
               <option value="LB">Libra (LB)</option>
               <option value="QQ">Quintal (QQ)</option>
+              <option value="T">Tonelada (T)</option>
             </optgroup>
             <optgroup label="Volumen">
               <option value="L">Litro (L)</option>
